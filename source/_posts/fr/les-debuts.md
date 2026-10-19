@@ -21,7 +21,7 @@ cover: /images/posts/start_pluie.png
   </div>
   <div class="post-media-aside__media">
     <img src="/images/posts/shop_1j.jpeg" alt="shop" loading="lazy" style="max-width: 97.5%; height: auto;">
-    <figcaption>Una tienda</figcaption>
+    <figcaption>Una tienda, que caliente</figcaption>
   </div>
 </div>
 

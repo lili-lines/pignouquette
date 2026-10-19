@@ -11,6 +11,13 @@ faut un projet Hexo valide à la racine (voir section Hexo ci-dessous).
    existent à la racine. La section "Hexo" plus bas reste utile comme rappel de
    commandes, mais l'étape "initialiser Hexo" n'est plus nécessaire.]
 
+  
+npm install          # seulement la première fois ou après un changement de dépendances
+npx hexo clean       # optionnel : vide le cache (utile si un nouveau post ou une image n'apparaît pas)
+npx hexo server      # serveur local
+
+npm run clean
+npm run server
 
 --------------------------------------------------------------------------------
 ORGANISATION DES DOSSIERS (multilingue fr / en) — IMPORTANT
