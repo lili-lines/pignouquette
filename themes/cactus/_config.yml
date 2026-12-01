@@ -106,7 +106,7 @@ logo:
   enabled: true
   width: 50
   height: 50
-  url: /images/logo.png
+  url: /images/posts/pi.png
   gravatar: false
   grayout: true
 
@@ -121,13 +121,13 @@ logo:
 #   - gravatar: whether to create a favicon from your Gravatar
 favicon:
   desktop:
-    url: /images/favicon.ico
+    url: /images/pi-favicon.ico
     gravatar: false
   android:
-    url: /images/favicon-192x192.png
+    url: /images/pi-192x192.png
     gravatar: false
   apple:
-    url: /images/apple-touch-icon.png
+    url: /images/pi-apple-touch-icon.png
     gravatar: false
 
 # The color scheme that should be used to highlight codeblocks.
