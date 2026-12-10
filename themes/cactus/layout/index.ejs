@@ -24,7 +24,7 @@
     <% }) %>
     <% show_posts.forEach(function(post){ %>
       <% var thumb = post.thumbnail || post.cover || post.image || '/images/logo.png' %>
-      <li class="post-item">
+      <li class="post-item"<% if (post.music) { %> data-music="<%- url_for(post.music) %>"<% } %>>
         <a class="post-thumb" href="<%- url_for(post.path) %>">
           <img src="<%- url_for(thumb) %>" alt="<%- post.title %>" loading="lazy">
         </a>
@@ -36,6 +36,48 @@
     <% }) %>
   </ul>
 </section>
+
+<script>
+/* Posts with `music:` in their front matter: start the music on the click
+   itself (browsers only allow sound right after a click), then show the post
+   without reloading the page so the music keeps playing. */
+(function () {
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    var link = e.target.closest && e.target.closest('li[data-music] a');
+    if (!link) { return; }
+    var item = link.closest('li[data-music]');
+    var url = link.href;
+    e.preventDefault();
+    var audio = new Audio(item.getAttribute('data-music'));
+    audio.play().catch(function () {});
+    window.__postMusic = audio;
+    fetch(url).then(function (r) {
+      if (!r.ok) { throw new Error(r.status); }
+      return r.text();
+    }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      document.title = doc.title;
+      document.body.className = doc.body.className;
+      document.body.innerHTML = doc.body.innerHTML;
+      history.pushState({ musicPost: true }, '', url);
+      window.scrollTo(0, 0);
+      document.body.querySelectorAll('script').forEach(function (old) {
+        var s = document.createElement('script');
+        for (var i = 0; i < old.attributes.length; i++) { s.setAttribute(old.attributes[i].name, old.attributes[i].value); }
+        if (old.src) { s.async = false; } // keep order: main.js needs jQuery first
+        s.text = old.text;
+        old.parentNode.replaceChild(s, old);
+      });
+    }).catch(function () {
+      audio.pause();
+      window.__postMusic = null;
+      window.location.href = url;
+    });
+  });
+  window.addEventListener('popstate', function () { window.location.reload(); });
+})();
+</script>
 
 <% if (site.data.projects) { %>
 <section id="projects">
