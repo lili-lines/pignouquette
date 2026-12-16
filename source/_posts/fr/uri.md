@@ -36,3 +36,5 @@ music: /images/posts/music/secte-phonetik.mp3
   }
 })();
 </script>
+
+☕️ en collaboration avec K. Ducharlet (R.I.P les pauses-café de la drit)
